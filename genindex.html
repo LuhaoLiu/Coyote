@@ -108,7 +108,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/driver.html#_CPPv417alloc_card_memoryP9vfpga_devP8uint64_t8uint32_tb7int32_t">alloc_card_memory (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv421alloc_reconfig_bufferP12reconfig_devm5pid_t8uint32_t">alloc_reconfig_buffer (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv421alloc_reconfig_bufferP12reconfig_devP4filem5pid_t8uint32_t">alloc_reconfig_buffer (C++ function)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -255,6 +255,8 @@
       <li><a href="api/sw.html#_CPPv4N6coyote11CoyoteAlloc10gpu_dev_idE">coyote::CoyoteAlloc::gpu_dev_id (C++ member)</a>
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote11CoyoteAlloc13gpu_dmabuf_fdE">coyote::CoyoteAlloc::gpu_dmabuf_fd (C++ member)</a>
+</li>
+      <li><a href="api/sw.html#_CPPv4N6coyote11CoyoteAlloc15lazy_card_allocE">coyote::CoyoteAlloc::lazy_card_alloc (C++ member)</a>
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote11CoyoteAlloc3memE">coyote::CoyoteAlloc::mem (C++ member)</a>
 </li>
@@ -546,6 +548,8 @@
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread12is_connectedE">coyote::cThread::is_connected (C++ member)</a>
 </li>
+      <li><a href="api/sw.html#_CPPv4NK6coyote7cThread13localCmdQueueE8uint64_t">coyote::cThread::localCmdQueue (C++ function)</a>
+</li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread4lockEv">coyote::cThread::lock (C++ function)</a>
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread13lock_acquiredE">coyote::cThread::lock_acquired (C++ member)</a>
@@ -564,6 +568,8 @@
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread7readAckEv">coyote::cThread::readAck (C++ function)</a>
 </li>
+      <li><a href="api/sw.html#_CPPv4N6coyote7cThread17readCmdQueuesUsedEv">coyote::cThread::readCmdQueuesUsed (C++ function)</a>
+</li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread11releaseConnEv">coyote::cThread::releaseConn (C++ function)</a>
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread16releaseResourcesEv">coyote::cThread::releaseResources (C++ function)</a>
@@ -578,7 +584,7 @@
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread6unlockEv">coyote::cThread::unlock (C++ function)</a>
 </li>
-      <li><a href="api/sw.html#_CPPv4N6coyote7cThread7userMapEPv8uint64_t7int32_t">coyote::cThread::userMap (C++ function)</a>
+      <li><a href="api/sw.html#_CPPv4N6coyote7cThread7userMapEPv8uint64_t7int32_tb">coyote::cThread::userMap (C++ function)</a>
 </li>
       <li><a href="api/sw.html#_CPPv4N6coyote7cThread9userUnmapEPv">coyote::cThread::userUnmap (C++ function)</a>
 </li>
@@ -694,8 +700,6 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/driver.html#_CPPv420free_reconfig_bufferP12reconfig_dev8uint64_t5pid_t8uint32_t">free_reconfig_buffer (C++ function)</a>
-</li>
       <li><a href="api/driver.html#_CPPv420free_reconfig_deviceP15bus_driver_data">free_reconfig_device (C++ function)</a>
 </li>
       <li><a href="api/driver.html#_CPPv418free_vfpga_devicesP15bus_driver_data">free_vfpga_devices (C++ function)</a>
@@ -726,7 +730,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/driver.html#_CPPv415migrate_to_hostP9vfpga_devP10user_pages">migrate_to_host (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv415mmu_handler_gupP9vfpga_dev8uint64_t8uint64_t7int32_t7int32_t5pid_t7int32_t">mmu_handler_gup (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv415mmu_handler_gupP9vfpga_dev8uint64_t8uint64_t7int32_t7int32_t5pid_t7int32_tb">mmu_handler_gup (C++ function)</a>
 </li>
       <li><a href="api/driver.html#_CPPv412msix_capableP7pci_dev">msix_capable (C++ function)</a>
 </li>
@@ -768,19 +772,27 @@
 </li>
       <li><a href="api/driver.html#_CPPv417read_shell_configP15bus_driver_data">read_shell_config (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv418reconfig_dev_ioctlP4filejm">reconfig_dev_ioctl (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv417reconfig_buff_getP12reconfig_dev8uint64_t5pid_t8uint32_t">reconfig_buff_get (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv417reconfig_dev_mmapP4fileP14vm_area_struct">reconfig_dev_mmap (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv417reconfig_buff_putP22reconfig_buff_metadata">reconfig_buff_put (C++ function)</a>
+</li>
+      <li><a href="api/driver.html#_CPPv418reconfig_check_lenP22reconfig_buff_metadata8uint64_t">reconfig_check_len (C++ function)</a>
+</li>
+      <li><a href="api/driver.html#_CPPv418reconfig_dev_ioctlP4filejm">reconfig_dev_ioctl (C++ function)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/driver.html#_CPPv417reconfig_dev_mmapP4fileP14vm_area_struct">reconfig_dev_mmap (C++ function)</a>
+</li>
       <li><a href="api/driver.html#_CPPv417reconfig_dev_openP5inodeP4file">reconfig_dev_open (C++ function)</a>
 </li>
       <li><a href="api/driver.html#_CPPv420reconfig_dev_releaseP5inodeP4file">reconfig_dev_release (C++ function)</a>
 </li>
+      <li><a href="api/driver.html#_CPPv423reconfig_free_curr_buffP12reconfig_dev">reconfig_free_curr_buff (C++ function)</a>
+</li>
       <li><a href="api/driver.html#_CPPv412reconfig_isriPv">reconfig_isr (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv417reconfigure_startP12reconfig_dev8uint64_t8uint64_t5pid_t8uint32_t">reconfigure_start (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv417reconfigure_startP12reconfig_devP22reconfig_buff_metadata8uint64_t">reconfigure_start (C++ function)</a>
 </li>
       <li><a href="api/driver.html#_CPPv418remove_sysfs_entryP15bus_driver_data">remove_sysfs_entry (C++ function)</a>
 </li>
@@ -810,7 +822,7 @@
 </li>
       <li><a href="api/driver.html#_CPPv422teardown_vfpga_devicesP15bus_driver_data">teardown_vfpga_devices (C++ function)</a>
 </li>
-      <li><a href="api/driver.html#_CPPv418tlb_get_user_pagesP9vfpga_devP15pf_aligned_desc5pid_tP11task_structP9mm_struct7int32_t">tlb_get_user_pages (C++ function)</a>
+      <li><a href="api/driver.html#_CPPv418tlb_get_user_pagesP9vfpga_devP15pf_aligned_desc5pid_tP11task_structP9mm_struct7int32_tb">tlb_get_user_pages (C++ function)</a>
 </li>
       <li><a href="api/driver.html#_CPPv411tlb_map_gupP9vfpga_devP15pf_aligned_descP10user_pages5pid_t">tlb_map_gup (C++ function)</a>
 </li>

@@ -29,7 +29,6 @@
 
 #include <thread>
 #include <chrono>
-#include <cstring>
 #include <string>
 #include <random>
 #include <fstream>
@@ -431,6 +430,8 @@ protected:
 	 * range is then accessible from this cThread's region via NVMe SQEs issued by the
 	 * vFPGA user logic.
 	 *
+	 * One range per device and region.
+	 *
 	 * @param bdf  PCI BDF string for HOST-connected NVMe; ignored for PL-connected NVMe
 	 * @param nsid Namespace identifier for HOST-connected NVMe; PL currently requires 1
 	 * @param size Requested allocation size in bytes
@@ -441,6 +442,9 @@ protected:
 
 	/**
 	 * @brief Release the LBA range previously claimed by initNVMe for this region
+	 *
+	 * Revokes the region's permission for the device.
+	 *
 	 * @param dev_id FPGA dev_id returned by initNVMe
 	 */
 	void closeNVMe(uint32_t dev_id);
@@ -452,7 +456,7 @@ protected:
 	 *
 	 * @param bdf  PCI BDF string of the NVMe device
 	 * @param nsid Namespace identifier
-	 * @return Populated nvmeInitIoctl with result == 0 when registered, negative errno otherwise
+	 * @return Populated nvmeInitIoctl with result == 0 when registered, result == -ENOENT otherwise
 	 */
 	nvmeInitIoctl isNVMeRegistered(const std::string& bdf, uint32_t nsid);
 
